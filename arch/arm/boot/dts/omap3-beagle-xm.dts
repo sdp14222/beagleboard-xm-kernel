@@ -36,6 +36,7 @@
 
 	led-controller-1 {
 		compatible = "gpio-leds";
+		status = "disabled";
 
 		led-1 {
 			label = "beagleboard::usr0";
@@ -69,6 +70,7 @@
 
 	gpio_keys {
 		compatible = "gpio-keys";
+		status = "disabled";
 
 		user {
 			label = "user";
@@ -77,6 +79,16 @@
 			wakeup-source;
 		};
 
+	};
+
+	/* my custom node */
+	my_gpio_demo: gpio-demo {
+		compatible = "mycompany,gpio-demo";
+		status = "okay";
+
+		led-gpios = <&gpio5 22 GPIO_ACTIVE_HIGH>,   /* led-1, 150 */
+			    <&gpio5 21 GPIO_ACTIVE_HIGH>;   /* led-2, 149 */
+		button-gpios = <&gpio1 4 GPIO_ACTIVE_HIGH>; /* user button, 4 */
 	};
 
 	/* HS USB Port 2 Power */
